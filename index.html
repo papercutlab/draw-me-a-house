@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Draw Me a House</title>
+<meta name="description" content="You get five seconds to draw a house. Then see it among thousands from around the world, and where all those pens began.">
+<meta name="theme-color" content="#9fd08a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 28V13L16 4l10 9v15z' fill='%23fff' stroke='%23e8401c' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<a class="skip" href="#story">Skip the drawing</a>
+<button id="mute" class="mute" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="waves" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2"/><path class="cross" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2"/></svg></button>
+
+<header id="lot-section">
+  <canvas class="town" id="town" aria-hidden="true"></canvas>
+  <div class="lot" id="lot">
+    <h1>Draw me a house.</h1>
+    <p id="lot-text">Five seconds, starting with your first line. Then read the hands of strangers.</p>
+    <div class="field">
+      <canvas id="pad" role="img" aria-label="Empty drawing area. Draw with mouse, finger or pen. If you cannot draw, use the button below."></canvas>
+      <output class="clock" id="clock" aria-hidden="true">5.0</output>
+    </div>
+    <div class="row">
+      <button id="done" hidden>I’m done</button>
+      <button id="see" class="main" hidden>See what everyone else drew</button>
+      <button id="again" hidden>Draw again</button>
+      <button id="borrow">I’d rather not draw</button>
+      <button id="noclock" aria-pressed="false">No time limit</button>
+    </div>
+    <p class="small">Your drawing stays in this browser. Nothing is sent or stored.</p>
+    <p class="sr" id="say" role="status"></p>
+  </div>
+</header>
+
+<main id="story">
+<section class="wrap two" id="stack">
+  <div>
+    <h2 id="stack-head" tabindex="-1">3,000 drawings of the same thing</h2>
+    <p id="stack-text"></p>
+    <p id="stack-dot"></p>
+  </div>
+  <figure class="big"><canvas id="pile" role="img" aria-label="3,000 line drawings of houses on top of each other. Together they form one blurry house with a pointed roof. One house is drawn in red."></canvas></figure>
+</section>
+
+<section id="game">
+  <div class="regel"><h2 id="game-head" tabindex="-1">Where did they start?</h2>
+    <p id="game-text">One of the three dots is where a stranger’s pen first touched the page. Tap it. The place is your clue.</p></div>
+  <div class="kopf"><p id="place"></p><div class="score" id="score" role="img"></div></div>
+  <div class="platz"><div class="stage" id="stagebox"><canvas id="stage" role="img"></canvas><div id="spots"></div></div></div>
+  <p class="fact" id="fact" role="status" tabindex="-1"></p>
+  <div class="knopf"><button id="hint">Show a hint</button><button id="next" class="main" hidden>Next house</button></div>
+</section>
+
+<section class="wrap" id="hands">
+  <h2>Why the place helps</h2>
+  <div class="panels" id="panels"></div>
+  <p class="small">Where 500 drawings began in each place (300 for the United States). <span class="k peak">Blue</span> begins at the top of the house, <span class="k right">purple</span> on the right side.</p>
+  <div class="cols">
+    <p>In Taiwan, <b data-v="TW.peak">68.7%</b> of houses begin at the top. In Germany, <b data-v="DE.peak">1.8%</b> do. In Saudi Arabia, <b data-v="SA.right">28.3%</b> begin on the right, against <b data-v="ALL.right">4.9%</b> of all houses.</p>
+    <p>That is consistent with how writing is taught there: Chinese characters from top to bottom, Arabic from right to left. It is no proof. The data doesn’t say what players write or how they learned.</p>
+  </div>
+</section>
+
+<section class="yellow" id="nikolaus">
+  <div class="wrap">
+    <div class="two">
+      <div>
+        <h2>A house that comes with a rhyme</h2>
+        <p>Your last house was a German childhood puzzle: a box, crossed corner to corner, with a roof, drawn in one go. Children say a rhyme as they draw, one syllable per line. It means “This is the house of Saint Nicholas.”</p>
+        <p class="rhyme" id="rhyme" lang="de" aria-label="Das ist das Haus vom Nikolaus"><span>Das</span> <span>ist</span> <span>das</span> <span>Haus</span> <span>vom</span> <span>Ni</span><span>ko</span><span>laus</span></p>
+        <p id="crossed-you" hidden></p>
+      </div>
+      <div class="puzzle">
+        <div class="board" id="board"><svg viewBox="0 0 200 260" aria-hidden="true"><path class="ghost" d="M30 235V100L100 22L170 100V235H30L170 100H30L170 235"/><g id="lines"></g></svg></div>
+        <p id="puzzle-say" role="status">Can you draw all eight lines without lifting your pen or tracing a line twice? Tap a dot to start.</p>
+        <div class="row"><button id="show">Show me</button><button id="reset">Start over</button></div>
+      </div>
+    </div>
+    <h3 class="big3">In Germany, one house in nine is crossed. In the United States, about one in 1,120.</h3>
+    <div class="towns">
+      <figure><figcaption><b>Germany: 126 of 1,120</b><span data-v="DE.x">11.3%</span></figcaption><canvas id="tde" role="img" aria-label="1,120 small houses. 126 of them, scattered over the whole town, are crossed."></canvas></figure>
+      <figure><figcaption><b>United States: 1 of 1,120</b><span data-v="US.x">0.09%</span></figcaption><canvas id="tus" role="img" aria-label="1,120 small houses. One of them is crossed and circled."></canvas></figure>
+    </div>
+    <div class="cols after"><p>Both towns are filled with real drawings from that country, in proportion to the data: <span data-v="DE.xn">533</span> crossed houses among <span data-v="DE.n">4,734</span> from Germany, <span data-v="US.xn">53</span> among <span data-v="US.n">59,393</span> from the United States. Austria comes second at <span data-v="AT.x">6.4%</span>, Czechia third at <span data-v="CZ.x">4.4%</span>. In Czechia the puzzle is known as “the little house in one stroke”.</p><p>We can see the drawing. We can’t know whether the player knew the rhyme. So here is a stricter count, only crossed houses drawn in a single stroke: <span data-v="DE.line">344</span> in Germany (<b data-v="DE.linep">7.3%</b>), <span data-v="US.line">35</span> in the United States (<b data-v="US.linep">0.06%</b>).</p></div>
+  </div>
+</section>
+
+<section class="end" id="end">
+  <canvas class="town" id="town2" role="img" aria-label="A town of real drawings. The lot from the beginning now has a house on it."></canvas>
+  <div class="lot small-lot" id="lot2"><h2 id="end-head" tabindex="-1">The lot is taken.</h2><canvas id="home" role="img" aria-label="The red house on its lot"></canvas><p id="end-text"></p><div class="row"><button id="save" class="main">Save as picture</button><button id="friend">Challenge a friend</button><button id="replay">Five new houses</button><button id="restart">Start again</button></div></div>
+</section>
+</main>
+
+<details class="wrap explore" id="explore"><summary>Explore the data</summary>
+<section class="wrap two" id="touch">
+  <figure class="big"><canvas id="starts" role="img" aria-label="Map of where 3,000 drawings begin. Most begin on the left at roof height or at the bottom left. A smaller group begins at the peak of the roof."></canvas><figcaption id="starts-cap"></figcaption></figure>
+  <div>
+    <h2 id="touch-head">Now look at where the pen came down</h2>
+    <p id="touch-text"></p>
+    <p id="touch-land"></p>
+    <label>Compare with players in <select id="with"></select></label>
+    <p id="with-say" role="status"></p>
+  </div>
+</section>
+
+<section class="wrap" id="lookup">
+  <h2>Look up your own country</h2>
+  <div class="controls">
+    <div class="tabs" role="group" aria-label="What to compare"><button data-m="x" aria-pressed="true">Crossed house</button><button data-m="peak" aria-pressed="false">Starts at the top</button><button data-m="right" aria-pressed="false">Starts on the right</button></div>
+    <label>Country or territory <select id="land"></select></label>
+  </div>
+  <p id="readout" role="status"></p>
+  <details><summary>Explore all 41 countries and territories</summary><div id="chart"></div>
+  <p class="small">Every country or territory with at least 500 recognised houses. The lines show 95% confidence intervals. They don’t account for who played the game or for counting errors.</p></details>
+</section>
+
+</details>
+<footer class="wrap" id="about">
+  <h2>About the data</h2>
+  <div class="cols">
+    <div>
+      <h3>Source and credits</h3>
+      <p><a href="https://github.com/googlecreativelab/quickdraw-dataset">Quick, Draw! dataset</a>, category “house”. “This data made available by Google, Inc. under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International license</a>.” Drawings were simplified, resized and sampled for this game. The houses in the rounds are random readable drawings with three distinct candidate points, and starting points occur as often as in the full data. Of the crossed houses, half begin in each bottom corner.</p>
+      <p>Counted: <span data-v="ALL.n">132,383</span> houses from <span data-v="ALL.countries">176</span> countries and territories that the game recognised, drawn in January and March 2017.</p>
+      <h3>What it can’t tell you</h3>
+      <p>These are people who played an online game, not a representative sample of any country. The country is where someone played, not where they grew up. The game gave players up to 20 seconds, while you got five, and stopped as soon as it recognised a house. Some crossed houses were probably cut off and are missing here. Drawings are not people: one player may appear more than once.</p>
+      <h3>What was known before</h3>
+      <p>In 2017 <a href="https://qz.com/994486/the-way-you-draw-circles-says-a-lot-about-you/">Quartz</a> used the same dataset to show that the direction in which people draw circles differs by country, and linked it to writing. We searched for earlier work on houses in this dataset and found none, which doesn’t prove there is none.</p>
+    </div>
+    <div>
+      <h3>What the AI did</h3>
+      <p>A program picked out candidates. An AI model (Claude) then looked at 3,926 drawings one by one, without seeing the country, and only those it confirmed count. A second, independent AI pass over 384 drawings agreed on 381. No person has checked them all. For the United States, 1,190 less likely candidates were not looked at, so the true number there may be slightly above 53.</p>
+      <h3>How the first touch was measured</h3>
+      <p>By where the first line begins inside the frame of the drawing: “top” is the uppermost fifth, “right” the right 35% below it, “left” the left 35%. A cross-check: among houses begun on the left, <span data-v="TW.wall">89%</span> in Taiwan start at the top of the wall rather than at its foot, in Germany <span data-v="DE.wall">54%</span>. The crossed houses do not explain why so many houses in Germany begin at the bottom left: without them it is still <span data-v="DE.footo">39.9%</span>, against <span data-v="ALL.foot">27.1%</span> of all houses.</p>
+      <p>Typeface: Bricolage Grotesque (SIL Open Font License). Built with the help of Claude Code.</p>
+    </div>
+  </div>
+  <details><summary>All numbers as a table</summary><div class="scroll"><table id="table"></table></div></details>
+</footer>
+<noscript><p class="wrap">This page draws its charts with JavaScript. The main finding in one line: 11.3% of houses drawn in Germany are crossed corner to corner, against 0.09% in the United States.</p></noscript>
+<script src="daten.js"></script>
+<script src="runden.js"></script>
+<script src="ton.js"></script>
+<script src="seite.js"></script>
+<script src="spiel.js"></script>
+</body>
+</html>
